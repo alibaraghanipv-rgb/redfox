@@ -19,7 +19,7 @@
 </g></svg>
 <h1>من ازت دست نمیکشم</h1><div class="line"></div>
 <button id="play" type="button">♫ پخش آهنگ</button><small>Together Again · Evanescence</small>
-<audio id="music" src="together.m4a" preload="none" loop></audio>
+<audio id="music" src="Together.m4a" preload="none" loop></audio>
 <script>
 const a=document.getElementById('music'), b=document.getElementById('play');a.volume=0.35;
 b.onclick=async()=>{if(!a.paused){a.pause();return;}try{await a.play()}catch(e){b.textContent='فایل آهنگ پیدا نشد؛ دوباره امتحان کن'}};
