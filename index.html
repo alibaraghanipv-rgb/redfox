@@ -1,27 +1,16 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Red Fox</title>
+<html lang="fa" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Red Fox</title>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 35%,#390b16,#11080c 48%,#060608 85%);color:#f8e9ed;font-family:Tahoma,Arial,sans-serif}main{text-align:center;width:min(100%,650px);padding:32px 20px}.art{width:min(80vw,320px);filter:drop-shadow(0 0 20px #9d183d77)}h1{font-size:clamp(30px,7vw,52px);margin:18px 0 12px;line-height:1.7} .line{width:80px;height:2px;margin:0 auto 28px;background:#a92142;box-shadow:0 0 14px #e43159}button{border:1px solid #a52a48;border-radius:40px;background:#260e18;color:#ffe8ef;padding:12px 24px;font:inherit;cursor:pointer}small{display:block;margin-top:12px;color:#c5a3ad}button:focus-visible{outline:2px solid white}
-</style></head><body><main>
-<svg class="art" viewBox="0 0 300 260" role="img" aria-label="روباه و ویولن">
-<g fill="none" stroke="#a72a47" stroke-width="1.4" opacity=".65"><circle cx="150" cy="126" r="108"/><circle cx="150" cy="126" r="96" stroke-dasharray="2 7"/></g>
-<g transform="translate(52 20)">
-<path fill="#a91e3a" d="M20 15 L78 58 100 48 122 58 180 15 166 106 100 181 34 106Z"/>
-<path fill="#e3445c" d="M34 106 78 58 100 48 100 145 70 117Z"/>
-<path fill="#721027" d="M166 106 122 58 100 48 100 145 130 117Z"/>
-<path fill="#16070d" d="M50 96 83 107 72 115Z M150 96 117 107 128 115Z M85 143 115 143 100 159Z"/>
-</g>
-<g transform="translate(151 166) rotate(-40)" stroke="#e398a5" stroke-linejoin="round">
-<path fill="#561327" stroke-width="2" d="M-7 -9 C-26 -23 -38 -6 -28 7 C-17 17 -18 23 -29 31 C-47 48 -31 69 -8 64 C-2 62 2 62 8 64 C31 69 47 48 29 31 C18 23 17 17 28 7 C38 -6 26 -23 7 -9Z"/>
-<path fill="#b53b53" d="M-5 -48 H5 V37 H-5Z"/><path fill="#7e2339" d="M-7 -48 Q-12 -61 0 -64 Q12 -61 7 -48Z"/>
-<path fill="none" d="M-12 22 Q-20 29 -12 36 M12 22 Q20 29 12 36 M-2 -49 V54 M2 -49 V54"/>
-<path fill="#2a0b15" d="M-7 48 H7 L0 60Z"/>
-</g></svg>
-<h1>من ازت دست نمیکشم</h1><div class="line"></div>
-<button id="play" type="button">♫ پخش آهنگ</button><small>Together Again · Evanescence</small>
-<audio id="music" src="Together.m4a" preload="none" loop></audio>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#09070a;color:#f8e9e5;font-family:Tahoma,Arial,sans-serif;overflow-x:hidden}body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 35%,#390e19 0%,#17090e 38%,#09070a 75%)}main{min-height:100svh;max-width:650px;margin:auto;padding:30px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,4vh,42px);text-align:center}.scene{width:100%;display:flex;justify-content:space-around;align-items:center;gap:24px;direction:ltr}.fox,.violin{width:42%;max-width:190px;overflow:visible}.fox{filter:drop-shadow(0 0 18px #ff6c2340);animation:float 4s ease-in-out infinite}.violin{filter:drop-shadow(0 0 16px #d8964040);animation:sway 5s ease-in-out infinite}.ornament{width:110px;height:2px;background:linear-gradient(90deg,transparent,#c53951,transparent)}h1{font-size:clamp(28px,7vw,49px);line-height:1.6;margin:0;text-shadow:0 0 24px #a8274666;animation:appear 1.4s ease-out}.note{font-size:12px;color:#b99ca4;direction:ltr;letter-spacing:2px}.dust{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}.dust i{position:absolute;bottom:-10px;width:3px;height:3px;background:#df5460;border-radius:50%;opacity:.4;animation:rise 9s linear infinite}.hint{font-size:12px;color:#c4a8af;min-height:18px}.hint:empty{display:none}@keyframes float{50%{transform:translateY(-12px)}}@keyframes sway{0%,100%{transform:rotate(-5deg) translateY(3px)}50%{transform:rotate(3deg) translateY(-8px)}}@keyframes rise{to{transform:translateY(-110vh);opacity:0}}@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important}}@media(max-width:360px){.scene{gap:12px}}
+</style></head><body>
+<div class="dust" aria-hidden="true"><i style="left:12%;animation-delay:-2s"></i><i style="left:29%;animation-delay:-6s"></i><i style="left:47%;animation-delay:-4s"></i><i style="left:66%;animation-delay:-1s"></i><i style="left:83%;animation-delay:-7s"></i><i style="left:94%;animation-delay:-3s"></i></div>
+<main><div class="scene">
+<svg class="fox" viewBox="0 0 200 200" role="img" aria-label="روباه"><defs><linearGradient id="fur" x2=".8" y2="1"><stop stop-color="#ffad4b"/><stop offset="1" stop-color="#c34218"/></linearGradient></defs><path fill="url(#fur)" d="M15 12 77 56 100 48 123 56 185 12 170 110 100 183 30 110Z"/><path fill="#77311f" d="M15 12 77 56 42 88Z M185 12 123 56 158 88Z"/><path fill="#f68a2b" d="M30 110 77 56 100 48 100 137 68 122Z"/><path fill="#d34e1e" d="M170 110 123 56 100 48 100 137 132 122Z"/><path fill="#f8d6a3" d="M30 110 73 117 100 151 127 117 170 110 100 183Z"/><path fill="#231511" d="M45 96 83 107 70 115Z M155 96 117 107 130 115Z M86 146 114 146 100 160Z"/></svg>
+<svg class="violin" viewBox="0 0 150 230" role="img" aria-label="ویولن"><defs><linearGradient id="wood" x2="1" y2=".6"><stop stop-color="#a64e1c"/><stop offset=".48" stop-color="#e6a34e"/><stop offset="1" stop-color="#8a3917"/></linearGradient></defs><g transform="rotate(13 75 115)"><path d="M72 12 Q59 4 65 1 Q78 -4 83 8 L82 30 79 91 69 91 69 31Z" fill="#8b481f" stroke="#e0aa63" stroke-width="2"/><path d="M65 67 C34 56 23 80 34 99 C43 113 44 120 32 135 C11 164 29 201 74 205 C119 201 137 164 116 135 C104 120 105 113 114 99 C125 80 114 56 83 67 L79 85 69 85Z" fill="url(#wood)" stroke="#f2b969" stroke-width="3"/><path d="M66 27 83 27 80 121 69 121Z" fill="#38201a"/><path d="M66 130 C53 124 52 139 57 145 C63 153 52 161 47 154 M84 130 C97 124 98 139 93 145 C87 153 98 161 103 154" fill="none" stroke="#482311" stroke-width="4"/><path d="M65 158 85 158 80 188 70 188Z" fill="#3a231b"/><path d="M66 151 H84" stroke="#f4d397" stroke-width="5"/><path d="M72 24 72 172 M76 24 76 172 M79 24 79 172" stroke="#f4d7a0" stroke-width=".9"/><path d="M60 18 H71 M80 22 H91" stroke="#b98042" stroke-width="5" stroke-linecap="round"/></g></svg>
+</div><h1>کارم هنوز تموم نشده</h1><div class="ornament"></div><div class="note">TOGETHER AGAIN · EVANESCENCE</div><div class="hint" id="hint" aria-live="polite"></div></main>
+<audio id="music" src="Together.m4a" preload="auto" loop></audio>
 <script>
-const a=document.getElementById('music'), b=document.getElementById('play');a.volume=0.35;
-b.onclick=async()=>{if(!a.paused){a.pause();return;}try{await a.play()}catch(e){b.textContent='فایل آهنگ پیدا نشد؛ دوباره امتحان کن'}};
-a.onplay=()=>b.textContent='Ⅱ توقف آهنگ';a.onpause=()=>b.textContent='♫ پخش آهنگ';
-</script></main></body></html>
+const music=document.getElementById('music'),hint=document.getElementById('hint');music.volume=.45;
+function start(){const p=music.play();if(p)p.then(()=>{hint.textContent=''}).catch(e=>{hint.textContent=e.name==='NotAllowedError'?'برای پخش موسیقی صفحه را لمس کن':'فایل آهنگ در دسترس نیست';});}
+window.addEventListener('load',start);document.addEventListener('pointerdown',()=>{if(music.paused)start();});document.addEventListener('keydown',()=>{if(music.paused)start();});
+</script></body></html>
