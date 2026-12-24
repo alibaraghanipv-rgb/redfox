@@ -1,86 +1,27 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport"
-content="width=device-width, initial-scale=1">
-<title>Red Fox</title>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Red Fox</title>
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
-  background: #080808;
-  color: #f5eeee;
-  font-family: Tahoma, Arial, sans-serif;
-  overflow: hidden;
-}
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background: radial-gradient(
-    ellipse at center,
-    #480911 0%, #190307 35%,
-    #080808 72%);
-  z-index: -1;
-}
-main {
-  text-align: center;
-  padding: 32px;
-  width: 100%;
-}
-.fox {
-  width: 160px;
-  filter: drop-shadow(0 0 24px #a3152e88);
-  animation: float 4s ease-in-out infinite;
-}
-h1 {
-  font-size: clamp(30px, 7vw, 60px);
-  font-weight: 700;
-  margin: 28px 0;
-  text-shadow: 0 0 24px #b8173266;
-}
-.line {
-  width: 90px;
-  height: 2px;
-  margin: auto;
-  background: #b91c35;
-  box-shadow: 0 0 16px #e01b3c;
-}
-@keyframes float {
-  50% { transform: translateY(-10px); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .fox { animation: none; }
-}
-</style>
-</head>
-<body>
-<main>
-<svg class="fox" viewBox="0 0 200 200"
-xmlns="http://www.w3.org/2000/svg">
-<path fill="#b51d36"
-d="M20 15 L78 58 L100 48 L122 58
-L180 15 L166 106 L100 181 L34 106 Z"/>
-<path fill="#701020"
-d="M20 15 L78 58 L52 92 Z
-M180 15 L122 58 L148 92 Z"/>
-<path fill="#e23a50"
-d="M34 106 L78 58 L100 48
-L100 130 L70 117 Z"/>
-<path fill="#8e1428"
-d="M166 106 L122 58 L100 48
-L100 130 L130 117 Z"/>
-<path fill="#15070a"
-d="M50 96 L83 107 L72 115 Z
-M150 96 L117 107 L128 115 Z
-M85 143 L115 143 L100 159 Z"/>
-</svg>
-<h1>من ازت دست نمیکشم</h1>
-<div class="line"></div>
-</main>
-</body>
-</html>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 35%,#390b16,#11080c 48%,#060608 85%);color:#f8e9ed;font-family:Tahoma,Arial,sans-serif}main{text-align:center;width:min(100%,650px);padding:32px 20px}.art{width:min(80vw,320px);filter:drop-shadow(0 0 20px #9d183d77)}h1{font-size:clamp(30px,7vw,52px);margin:18px 0 12px;line-height:1.7} .line{width:80px;height:2px;margin:0 auto 28px;background:#a92142;box-shadow:0 0 14px #e43159}button{border:1px solid #a52a48;border-radius:40px;background:#260e18;color:#ffe8ef;padding:12px 24px;font:inherit;cursor:pointer}small{display:block;margin-top:12px;color:#c5a3ad}button:focus-visible{outline:2px solid white}
+</style></head><body><main>
+<svg class="art" viewBox="0 0 300 260" role="img" aria-label="روباه و ویولن">
+<g fill="none" stroke="#a72a47" stroke-width="1.4" opacity=".65"><circle cx="150" cy="126" r="108"/><circle cx="150" cy="126" r="96" stroke-dasharray="2 7"/></g>
+<g transform="translate(52 20)">
+<path fill="#a91e3a" d="M20 15 L78 58 100 48 122 58 180 15 166 106 100 181 34 106Z"/>
+<path fill="#e3445c" d="M34 106 78 58 100 48 100 145 70 117Z"/>
+<path fill="#721027" d="M166 106 122 58 100 48 100 145 130 117Z"/>
+<path fill="#16070d" d="M50 96 83 107 72 115Z M150 96 117 107 128 115Z M85 143 115 143 100 159Z"/>
+</g>
+<g transform="translate(151 166) rotate(-40)" stroke="#e398a5" stroke-linejoin="round">
+<path fill="#561327" stroke-width="2" d="M-7 -9 C-26 -23 -38 -6 -28 7 C-17 17 -18 23 -29 31 C-47 48 -31 69 -8 64 C-2 62 2 62 8 64 C31 69 47 48 29 31 C18 23 17 17 28 7 C38 -6 26 -23 7 -9Z"/>
+<path fill="#b53b53" d="M-5 -48 H5 V37 H-5Z"/><path fill="#7e2339" d="M-7 -48 Q-12 -61 0 -64 Q12 -61 7 -48Z"/>
+<path fill="none" d="M-12 22 Q-20 29 -12 36 M12 22 Q20 29 12 36 M-2 -49 V54 M2 -49 V54"/>
+<path fill="#2a0b15" d="M-7 48 H7 L0 60Z"/>
+</g></svg>
+<h1>من ازت دست نمیکشم</h1><div class="line"></div>
+<button id="play" type="button">♫ پخش آهنگ</button><small>Together Again · Evanescence</small>
+<audio id="music" src="together.m4a" preload="none" loop></audio>
+<script>
+const a=document.getElementById('music'), b=document.getElementById('play');a.volume=0.35;
+b.onclick=async()=>{if(!a.paused){a.pause();return;}try{await a.play()}catch(e){b.textContent='فایل آهنگ پیدا نشد؛ دوباره امتحان کن'}};
+a.onplay=()=>b.textContent='Ⅱ توقف آهنگ';a.onpause=()=>b.textContent='♫ پخش آهنگ';
+</script></main></body></html>
