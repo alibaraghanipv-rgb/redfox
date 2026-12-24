@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1">
+<title>Red Fox</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #080808;
+  color: #f5eeee;
+  font-family: Tahoma, Arial, sans-serif;
+  overflow: hidden;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    #480911 0%, #190307 35%,
+    #080808 72%);
+  z-index: -1;
+}
+main {
+  text-align: center;
+  padding: 32px;
+  width: 100%;
+}
+.fox {
+  width: 160px;
+  filter: drop-shadow(0 0 24px #a3152e88);
+  animation: float 4s ease-in-out infinite;
+}
+h1 {
+  font-size: clamp(30px, 7vw, 60px);
+  font-weight: 700;
+  margin: 28px 0;
+  text-shadow: 0 0 24px #b8173266;
+}
+.line {
+  width: 90px;
+  height: 2px;
+  margin: auto;
+  background: #b91c35;
+  box-shadow: 0 0 16px #e01b3c;
+}
+@keyframes float {
+  50% { transform: translateY(-10px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fox { animation: none; }
+}
+</style>
+</head>
+<body>
+<main>
+<svg class="fox" viewBox="0 0 200 200"
+xmlns="http://www.w3.org/2000/svg">
+<path fill="#b51d36"
+d="M20 15 L78 58 L100 48 L122 58
+L180 15 L166 106 L100 181 L34 106 Z"/>
+<path fill="#701020"
+d="M20 15 L78 58 L52 92 Z
+M180 15 L122 58 L148 92 Z"/>
+<path fill="#e23a50"
+d="M34 106 L78 58 L100 48
+L100 130 L70 117 Z"/>
+<path fill="#8e1428"
+d="M166 106 L122 58 L100 48
+L100 130 L130 117 Z"/>
+<path fill="#15070a"
+d="M50 96 L83 107 L72 115 Z
+M150 96 L117 107 L128 115 Z
+M85 143 L115 143 L100 159 Z"/>
+</svg>
+<h1>من ازت دست نمیکشم</h1>
+<div class="line"></div>
+</main>
+</body>
+</html>
