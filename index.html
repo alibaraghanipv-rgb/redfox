@@ -8,11 +8,20 @@
 <svg viewBox="0 0 180 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="fur" x2=".8" y2="1"><stop stop-color="#ffb45d"/><stop offset="1" stop-color="#dc5a28"/></linearGradient></defs><path d="M30 66 Q16 36 25 9 Q53 15 70 42 Q90 34 110 42 Q130 15 155 9 Q164 37 150 66 Q166 97 145 123 Q128 150 90 163 Q52 150 35 123 Q14 97 30 66Z" fill="url(#fur)"/><path d="M31 23 Q49 28 61 47 L38 57Z M149 23 Q131 28 119 47 L142 57Z" fill="#63352f"/><path d="M25 90 Q45 93 65 108 L90 136 L115 108 Q135 93 155 90 Q151 130 90 158 Q29 130 25 90Z" fill="#ffe5be"/><ellipse cx="59" cy="91" rx="7" ry="10" fill="#382626"/><ellipse cx="121" cy="91" rx="7" ry="10" fill="#382626"/><circle cx="61" cy="88" r="2.5" fill="white"/><circle cx="123" cy="88" r="2.5" fill="white"/><path d="M79 122 Q90 116 101 122 Q99 132 90 135 Q81 132 79 122Z" fill="#382626"/><path d="M83 141 Q90 147 97 141" fill="none" stroke="#8b4a36" stroke-width="2" stroke-linecap="round"/><ellipse cx="45" cy="108" rx="9" ry="5" fill="#f49b75"/><ellipse cx="135" cy="108" rx="9" ry="5" fill="#f49b75"/></svg><span class="name">Carol of the Bells</span></button>
 <button class="piece" id="violin" aria-label="پخش Experience"><span class="hint">کلیک کن برای عوض شدن آهنگ</span>
 <svg viewBox="0 0 180 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="wood" x2="1" y2="1"><stop stop-color="#f5b95f"/><stop offset=".5" stop-color="#bd602b"/><stop offset="1" stop-color="#7b321d"/></linearGradient></defs><g transform="rotate(16 90 95)"><path d="M83 42 L97 42 L99 100 L81 100Z" fill="#78401f"/><path d="M83 45 L79 19 Q78 6 90 6 Q102 6 101 18 Q100 28 90 25 Q85 23 90 17" fill="#b9753e" stroke="#693a25" stroke-width="3"/><path d="M79 32 H101 M78 40 H102" stroke="#d5a56b" stroke-width="5" stroke-linecap="round"/><path d="M82 80 C62 65 43 79 48 98 C51 110 67 112 65 123 C63 132 45 131 45 149 C45 169 67 180 90 180 C113 180 135 169 135 149 C135 131 117 132 115 123 C113 112 129 110 132 98 C137 79 118 65 98 80Z" fill="url(#wood)" stroke="#f0a95d" stroke-width="3"/><path d="M86 43 H94 L97 111 H83Z" fill="#43291e"/><path d="M84 145 L96 145 L90 169Z" fill="#4b2b22"/><path d="M74 115 Q66 109 66 119 Q66 124 73 127 Q79 131 72 136 M106 115 Q114 109 114 119 Q114 124 107 127 Q101 131 108 136" fill="none" stroke="#532c1e" stroke-width="3" stroke-linecap="round"/><path d="M78 139 H102" stroke="#f4ce8e" stroke-width="5"/><path d="M87 28 V156 M93 28 V156" stroke="#f7d7a0" stroke-width="1.2"/></g></svg><span class="name">Experience</span></button></div>
-<div class="status" id="status" aria-live="polite">یکی رو انتخاب کن 🎶</div></main>
+<div class="status" id="status" aria-live="polite">برای پخش آهنگ صفحه رو لمس کن 🎶</div></main>
 <audio id="audio" preload="none"></audio><script>
 const audio=document.getElementById('audio'), status=document.getElementById('status');
-const tracks=[['fox','Carol of the Bells','carol.m4a'],['violin','Experience','experience.m4a']];
-let current='';
-for(const [id,title,file] of tracks){document.getElementById(id).addEventListener('click',async()=>{if(current!==id){current=id;audio.src=file;document.querySelectorAll('.piece').forEach(x=>x.classList.remove('active'));}try{await audio.play();document.getElementById(id).classList.add('active');status.textContent='در حال پخش: '+title;}catch(e){status.textContent='پخش نشد؛ نام و وجود فایل آهنگ را بررسی کن.';}})}
-audio.addEventListener('error',()=>{status.textContent='فایل آهنگ پیدا نشد یا قابل پخش نیست.'});audio.addEventListener('ended',()=>{status.textContent='برای پخش دوباره کلیک کن';document.querySelectorAll('.piece').forEach(x=>x.classList.remove('active'))});
+const tracks={fox:['Carol of the Bells','carol.m4a'],violin:['Experience','experience.m4a'],default:['Together Again','Together.m4a']};
+let current='', request=0;
+async function playTrack(id){
+ const [title,file]=tracks[id]; const n=++request;
+ if(current!==id){current=id;audio.src=file;}
+ document.querySelectorAll('.piece').forEach(x=>x.classList.toggle('active',x.id===id));
+ try{await audio.play();if(n===request)status.textContent='در حال پخش: '+title;}
+ catch(e){if(n===request)status.textContent='پخش نشد؛ نام و وجود فایل آهنگ را بررسی کن.';}
+}
+document.getElementById('fox').addEventListener('click',()=>playTrack('fox'));
+document.getElementById('violin').addEventListener('click',()=>playTrack('violin'));
+document.addEventListener('click',e=>{if(!e.target.closest('.piece'))playTrack('default');});
+audio.addEventListener('ended',()=>{status.textContent='برای پخش دوباره لمس کن';document.querySelectorAll('.piece').forEach(x=>x.classList.remove('active'));});
 </script></body></html>
